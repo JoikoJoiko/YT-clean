@@ -1,5 +1,6 @@
 const DEFAULTS = {
   hideShorts: true,
+  redirectShorts: true,
   themeEnabled: false,
   bg: "#0f0f10",
   text: "#e8e8ea",
@@ -49,9 +50,25 @@ function hideShortsIn(node) {
   }
 
   // Если пользователь попал на /shorts - редиректим на главную (по желанию)
-  if (location.pathname.startsWith("/shorts")) {
+  if (opts.redirectShorts && location.pathname.startsWith("/shorts")) {
     location.replace("/");
   }
+}
+
+function init() {
+  chrome.storage.sync.get(DEFAULTS, (opts) => {
+    currentOpts = opts;
+    applyTheme(opts);
+    startObserver(opts);
+  });
+
+  chrome.storage.onChanged.addListener((_changes, area) => {
+    if (area !== "sync") return;
+    chrome.storage.sync.get(DEFAULTS, (opts) => {
+      currentOpts = opts;
+      applyTheme(opts);
+    });
+  });
 }
 
 function startObserver(opts) {

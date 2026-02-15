@@ -1,5 +1,6 @@
 const DEFAULTS = {
   hideShorts: true,
+  redirectShorts: true,
   themeEnabled: false,
   bg: "#0f0f10",
   text: "#e8e8ea",
@@ -11,6 +12,7 @@ const $ = (id) => document.getElementById(id);
 function load() {
   chrome.storage.sync.get(DEFAULTS, (opts) => {
     $("hideShorts").checked = opts.hideShorts;
+    $("redirectShorts").checked = opts.redirectShorts;
     $("themeEnabled").checked = opts.themeEnabled;
     $("bg").value = opts.bg;
     $("text").value = opts.text;
@@ -21,6 +23,7 @@ function load() {
 function save() {
   const opts = {
     hideShorts: $("hideShorts").checked,
+    redirectShorts: $("redirectShorts").checked,
     themeEnabled: $("themeEnabled").checked,
     bg: $("bg").value,
     text: $("text").value,
@@ -29,13 +32,13 @@ function save() {
 
   chrome.storage.sync.set(opts, () => {
     $("status").textContent = "Сохранено ✔";
-    setTimeout(() => ($("status").textContent = "\u00A0"), 900);
+    setTimeout(() => ($("status").textContent = ""), 800);
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   load();
-  for (const id of ["hideShorts", "themeEnabled", "bg", "text", "accent"]) {
+  for (const id of ["hideShorts", "redirectShorts", "themeEnabled", "bg", "text", "accent"]) {
     $(id).addEventListener("change", save);
   }
 });
