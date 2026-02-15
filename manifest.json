@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "YT Clean",
+  "version": "1.0.0",
+  "description": "Hides YouTube Shorts and theme colors.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

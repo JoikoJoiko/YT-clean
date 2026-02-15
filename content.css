@@ -1,0 +1,57 @@
+/* Слой 1 - css (дисплей нон на все, что плохо лежит)
+1) на главной странице
+2) страница шортсов
+3) шортсы в левом меню
+4) любые ссылки на шортсы */
+
+/* + стили для тем */
+
+
+/* 1) Блоки Shorts на главной/в ленте */
+ytd-rich-section-renderer:has(a[href^="/shorts"]),
+ytd-rich-item-renderer:has(a[href^="/shorts"]),
+ytd-video-renderer:has(a[href^="/shorts"]),
+ytd-compact-video-renderer:has(a[href^="/shorts"]) {
+  display: none !important;
+}
+
+/* 2) Сама страница Shorts */
+ytd-reel-shelf-renderer,
+ytd-reel-item-renderer,
+ytd-shorts,
+ytd-shorts-shelf-renderer {
+  display: none !important;
+}
+
+/* 3) Ссылка Shorts в меню слева */
+ytd-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-mini-guide-entry-renderer:has(a[title="Shorts"]) {
+  display: none !important;
+}
+
+/* Подстраховка: любые ссылки на /shorts в типовых контейнерах */
+ytd-guide-entry-renderer a[href^="/shorts"],
+ytd-mini-guide-entry-renderer a[href^="/shorts"] {
+  display: none !important;
+}
+
+
+/* Стили для тем */
+/* Включается только если JS добавил класс */
+html.ytc-theme {
+  background: var(--ytc-bg) !important;
+  color: var(--ytc-text) !important;
+}
+
+/* Мягко подкрашиваем элементы, не ломая layout */
+html.ytc-theme ytd-app,
+html.ytc-theme ytd-page-manager,
+html.ytc-theme #content {
+  background: var(--ytc-bg) !important;
+}
+
+html.ytc-theme a,
+html.ytc-theme yt-formatted-string a {
+  color: var(--ytc-accent) !important;
+}
+
